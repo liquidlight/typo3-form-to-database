@@ -1,0 +1,26 @@
+type: Form
+identifier: application
+label: application
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: Submit
+  fieldState:
+    name:
+      identifier: name
+      label: Name
+      type: Text
+      renderingOptions:
+        deleted: 0
+finishers:
+  -
+    identifier: FormToDatabase
+renderables:
+  -
+    type: Page
+    identifier: page-1
+    label: Step
+    renderables:
+      -
+        type: Text
+        identifier: name
+        label: Name
