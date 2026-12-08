@@ -6,7 +6,6 @@ namespace LiquidLight\FormToDatabase\Test\Functional\Controller;
 
 use LiquidLight\FormToDatabase\Exception\FormResultNotFoundException;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\ResponseInterface;
 use Symfony\Component\Yaml\Yaml;
@@ -28,7 +27,6 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  * Submission 2: form "contact" on site two
  * Submission 3: form "application", which is only used on site two
  */
-#[IgnoreDeprecations]
 final class SingleFormResultTest extends FunctionalTestCase
 {
     private const EDITOR_OF_SITE_ONE = 1;
