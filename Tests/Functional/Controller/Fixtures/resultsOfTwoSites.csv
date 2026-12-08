@@ -1,0 +1,44 @@
+"pages",,,,,,,,,,,
+,"uid","pid","title","doktype","is_siteroot","slug","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody"
+,1,0,"Site one",1,1,"/",0,1,31,31,0
+,2,0,"Site two",1,1,"/",0,0,31,31,0
+"be_groups",,,,,,,,
+,"uid","pid","title","db_mountpoints","tables_select","groupMods","file_mountpoints","file_permissions"
+,1,0,"Editors of site one","1","pages,tt_content","web_FormToDatabaseFormresults","1","readFolder,readFile"
+"be_users",,,,,,
+,"uid","pid","username","admin","usergroup","options"
+,1,0,"editor-of-site-one",0,"1",3
+,2,0,"admin",1,"",3
+"tt_content",,,,
+,"uid","pid","CType","header"
+,1,1,"form_formframework","Contact form of site one"
+,2,2,"form_formframework","Contact form of site two"
+,3,2,"form_formframework","Application form of site two"
+"tx_formtodatabase_domain_model_formresult",,,,,,,,,
+,"uid","pid","crdate","tstamp","form_persistence_identifier","form_identifier","site_identifier","form_plugin_uid","result"
+,1,1,1699375063,1699375063,"1:/form_definitions/contact.form.yaml","contact","site-one",1,"{""name"":""Alice from site one""}"
+,2,2,1699461463,1699461463,"1:/form_definitions/contact.form.yaml","contact","site-two",2,"{""name"":""Bob from site two""}"
+,3,2,1699547863,1699547863,"1:/form_definitions/application.form.yaml","application","site-two",3,"{""name"":""Carol from site two""}"
+sys_file_storage,,,,,,,,,,
+,uid,pid,is_public,name,is_browsable,is_default,is_writable,is_online,driver,configuration
+,1,0,1,"fileadmin",1,1,1,1,"Local","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?>
+<T3FlexForms>
+    <data>
+        <sheet index=""sDEF"">
+            <language index=""lDEF"">
+                <field index=""basePath"">
+                    <value index=""vDEF"">fileadmin/</value>
+                </field>
+                <field index=""pathType"">
+                    <value index=""vDEF"">relative</value>
+                </field>
+                <field index=""caseSensitive"">
+                    <value index=""vDEF"">1</value>
+                </field>
+            </language>
+        </sheet>
+    </data>
+</T3FlexForms>"
+"sys_filemounts",,,,
+,"uid","pid","title","identifier"
+,1,0,"Forms","1:/form_definitions/"

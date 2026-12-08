@@ -446,6 +446,7 @@ class FormResultsController extends FormManagerController
      */
     public function deleteFormResultAction(FormResult $formResult): ResponseInterface
     {
+        $formResult = $this->getFormResult((int)$formResult->getUid());
         $formPersistenceIdentifier = $formResult->getFormPersistenceIdentifier();
         $this->formResultRepository->remove($formResult);
         $formDefinition = $this->getFormDefinitionObject($formPersistenceIdentifier);
@@ -1188,6 +1189,22 @@ class FormResultsController extends FormManagerController
     }
 
     /**
+     * @throws FormResultNotFoundException
+     */
+    protected function getFormResult(int $uid): FormResult
+    {
+        $formResult = $this->formResultRepository->findOneForBackendUser($uid);
+        if ($formResult === null) {
+            throw new FormResultNotFoundException(
+                sprintf('No form result found for uid "%d"', $uid),
+                1731958286873
+            );
+        }
+
+        return $formResult;
+    }
+
+    /**
      * @param string[] $excludeFields
      * @return array<string, mixed>
      * @throws PrototypeNotFoundException
@@ -1199,13 +1216,7 @@ class FormResultsController extends FormManagerController
      */
     protected function getSingleResultProperties(int $uid, array $excludeFields = []): array
     {
-        $formResult = $this->formResultRepository->findByUid($uid);
-        if ($formResult === null) {
-            throw new FormResultNotFoundException(
-                sprintf('No form result found for uid "%d"', $uid),
-                1731958286873
-            );
-        }
+        $formResult = $this->getFormResult($uid);
         $formPersistenceIdentifier = $formResult->getFormPersistenceIdentifier();
 
         $formDefinition = $this->getFormDefinitionObject($formPersistenceIdentifier, false);

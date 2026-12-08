@@ -65,6 +65,33 @@ class FormResultRepository extends Repository
     }
 
     /**
+     * Gets a single result with the same conditions as the list of results
+     *
+     * @throws InvalidQueryException
+     */
+    public function findOneForBackendUser(int $uid): ?FormResult
+    {
+        $formResult = $this->findByUid($uid);
+        if (!$formResult instanceof FormResult) {
+            return null;
+        }
+
+        $query = $this->createQueryByFormPersistenceIdentifier($formResult->getFormPersistenceIdentifier());
+        $constraint = $query->getConstraint();
+        if ($constraint === null) {
+            return null;
+        }
+        $query->matching(
+            $query->logicalAnd(
+                $constraint,
+                $query->equals('uid', $uid)
+            )
+        );
+
+        return $query->execute()->getFirst();
+    }
+
+    /**
      * Counts all results by form definition
      *
      * @throws InvalidQueryException
