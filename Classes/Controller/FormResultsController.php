@@ -18,6 +18,7 @@ use Exception;
 use LiquidLight\FormToDatabase\Domain\Finishers\FormToDatabaseFinisher;
 use LiquidLight\FormToDatabase\Domain\Model\FormResult;
 use LiquidLight\FormToDatabase\Domain\Repository\FormResultRepository;
+use LiquidLight\FormToDatabase\Exception\FormResultNotFoundException;
 use LiquidLight\FormToDatabase\Event\FormResultDeleteFormResultActionEvent;
 use LiquidLight\FormToDatabase\Event\FormResultDownloadCSVActionEvent;
 use LiquidLight\FormToDatabase\Event\FormResultShowActionEvent;
@@ -419,6 +420,7 @@ class FormResultsController extends FormManagerController
      */
     public function deleteFormResultAction(FormResult $formResult): ResponseInterface
     {
+        $formResult = $this->getFormResult((int)$formResult->getUid());
         $formPersistenceIdentifier = $formResult->getFormPersistenceIdentifier();
         $this->formResultRepository->remove($formResult);
         $formDefinition = $this->getFormDefinitionObject($formPersistenceIdentifier);
@@ -943,9 +945,25 @@ class FormResultsController extends FormManagerController
         return $localDriver->sanitizeFileName($filename);
     }
 
+    /**
+     * @throws FormResultNotFoundException
+     */
+    protected function getFormResult(int $uid): FormResult
+    {
+        $formResult = $this->formResultRepository->findOneForBackendUser($uid);
+        if ($formResult === null) {
+            throw new FormResultNotFoundException(
+                sprintf('No form result found for uid "%d"', $uid),
+                1731958286873
+            );
+        }
+
+        return $formResult;
+    }
+
     protected function getSingleResultProperties($uid, array $excludeFields = []): array
     {
-        $formResult = $this->formResultRepository->findByUid($uid);
+        $formResult = $this->getFormResult((int)$uid);
         $formPersistenceIdentifier = $formResult->getFormPersistenceIdentifier();
 
         $formDefinition = $this->getFormDefinitionObject($formResult->getFormPersistenceIdentifier(), false);
