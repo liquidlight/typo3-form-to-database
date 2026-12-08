@@ -76,6 +76,72 @@ final class SingleFormResultTest extends FunctionalTestCase
         self::assertStringContainsString('Bob from site two', (string)$response->getBody());
     }
 
+    #[Test]
+    public function listOfResultsIsShownWithDocHeaderButtons(): void
+    {
+        $response = $this->callModule(self::ADMIN, [
+            'action' => 'show',
+            'formPersistenceIdentifier' => '1:/form_definitions/contact.form.yaml',
+        ]);
+
+        $body = (string)$response->getBody();
+        self::assertStringContainsString('Alice from site one', $body);
+        self::assertStringContainsString('Bob from site two', $body);
+        self::assertStringContainsString('Back to overview', $body);
+        self::assertStringContainsString('FormResults/downloadCsv', $body);
+        self::assertStringContainsString('FormResults/deleteAllFormResult', $body);
+    }
+
+    #[Test]
+    public function columnSettingsAreShown(): void
+    {
+        $response = $this->callModule(self::ADMIN, [
+            'action' => 'itemListSelect',
+            'formPersistenceIdentifier' => '1:/form_definitions/contact.form.yaml',
+        ]);
+
+        self::assertStringContainsString('field[name]', (string)$response->getBody());
+    }
+
+    #[Test]
+    public function resultIsDownloadedAsPdf(): void
+    {
+        $response = $this->callModule(self::ADMIN, ['action' => 'downloadResultPdf', 'uid' => '1']);
+
+        self::assertSame('application/pdf', $response->getHeaderLine('Content-Type'));
+        self::assertStringStartsWith('%PDF-', (string)$response->getBody());
+    }
+
+    public static function actionsShowingAnUploadedFile(): \Generator
+    {
+        yield 'list' => [
+            'parameters' => ['action' => 'show', 'formPersistenceIdentifier' => '1:/form_definitions/upload.form.yaml'],
+        ];
+        yield 'single result' => [
+            'parameters' => ['action' => 'result', 'uid' => '4'],
+        ];
+        yield 'CSV export' => [
+            'parameters' => ['action' => 'downloadCsv', 'formPersistenceIdentifier' => '1:/form_definitions/upload.form.yaml'],
+        ];
+    }
+
+    /**
+     * @param array<string, string> $parameters
+     */
+    #[Test]
+    #[DataProvider('actionsShowingAnUploadedFile')]
+    public function uploadedFileIsLinkedWithAbsoluteUrl(array $parameters): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/Fixtures/resultWithUploadedFile.csv');
+
+        $response = $this->callModule(self::ADMIN, $parameters);
+
+        self::assertStringContainsString(
+            'https://example.com/fileadmin/user_upload/cv.txt',
+            (string)$response->getBody()
+        );
+    }
+
     public static function submissionsOfSiteTwo(): \Generator
     {
         yield 'form used on both sites' => ['uid' => '2'];
@@ -121,7 +187,11 @@ final class SingleFormResultTest extends FunctionalTestCase
         $GLOBALS['LANG'] = $this->get(LanguageServiceFactory::class)->createFromUserPreferences($backendUser);
 
         $parameters['controller'] = 'FormResults';
-        $request = new ServerRequest('https://example.com/typo3/module/web/FormToDatabaseFormresults', 'GET');
+        $request = new ServerRequest(
+            uri: 'https://example.com/typo3/module/web/FormToDatabaseFormresults',
+            method: 'GET',
+            serverParams: ['HTTP_HOST' => 'example.com', 'HTTPS' => 'on'],
+        );
         $request = $request
             ->withQueryParams($parameters)
             ->withAttribute('applicationType', SystemEnvironmentBuilder::REQUESTTYPE_BE)

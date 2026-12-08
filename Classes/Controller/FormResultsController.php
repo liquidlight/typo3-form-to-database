@@ -1285,7 +1285,7 @@ class FormResultsController extends FormManagerController
         $getVars = $this->request->getArguments();
 
         if ($this->request->getControllerActionName() === 'show') {
-            $backFormButton = $buttonBar->makeLinkButton()
+            $backFormButton = $this->componentFactory->createLinkButton()
                 ->setHref($this->getModuleUrl('web_FormToDatabaseFormresults'))
                 ->setTitle($this->getLanguageService()->sL('LLL:EXT:form_to_database/Resources/Private/Language/locallang_be.xlf:show.buttons.backlink'))
                 ->setShowLabelText(true)
@@ -1298,7 +1298,7 @@ class FormResultsController extends FormManagerController
                 ];
 
                 // Full list download-button
-                $downloadCsvFormButton = $buttonBar->makeLinkButton()
+                $downloadCsvFormButton = $this->componentFactory->createLinkButton()
                     ->setHref($this->uriBuilder->uriFor('downloadCsv', $urlParameters))
                     ->setTitle($this->getLanguageService()->sL('LLL:EXT:form_to_database/Resources/Private/Language/locallang_be.xlf:show.buttons.download_csv'))
                     ->setShowLabelText(true)
@@ -1311,7 +1311,7 @@ class FormResultsController extends FormManagerController
 
                 // Filtered list download-button
                 $urlParameters['filtered'] = true;
-                $downloadCsvFormButton = $buttonBar->makeLinkButton()
+                $downloadCsvFormButton = $this->componentFactory->createLinkButton()
                     ->setHref($this->uriBuilder->uriFor('downloadCsv', $urlParameters))
                     ->setTitle($this->getLanguageService()->sL('LLL:EXT:form_to_database/Resources/Private/Language/locallang_be.xlf:show.buttons.download_csv_filtered'))
                     ->setShowLabelText(true)
@@ -1321,7 +1321,7 @@ class FormResultsController extends FormManagerController
 
                 // Delete all-button
                 $urlParameters['filtered'] = true;
-                $deleteAllFormButton = $buttonBar->makeLinkButton()
+                $deleteAllFormButton = $this->componentFactory->createLinkButton()
                     ->setHref($this->uriBuilder->uriFor('deleteAllFormResult', $urlParameters))
                     ->setTitle($this->getLanguageService()->sL('LLL:EXT:form_to_database/Resources/Private/Language/locallang_be.xlf:show.buttons.delete_all'))
                     ->setShowLabelText(true)
@@ -1334,7 +1334,7 @@ class FormResultsController extends FormManagerController
         if ($this->request->getControllerActionName() === 'result') {
             $uriBuilder = GeneralUtility::makeInstance(UriBuilder::class);
 
-            $backFormButton = $buttonBar->makeLinkButton()
+            $backFormButton = $this->componentFactory->createLinkButton()
                 ->setHref((string)$uriBuilder->buildUriFromRoute(
                     'web_FormToDatabaseFormresults',
                     [
