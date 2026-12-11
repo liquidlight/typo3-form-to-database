@@ -1,0 +1,3 @@
+"tx_formtodatabase_domain_model_formresult",,,,,,,,,
+,"uid","pid","crdate","tstamp","form_persistence_identifier","form_identifier","site_identifier","form_plugin_uid","result"
+,4,1,1699375063,1699375063,"1:/form_definitions/upload.form.yaml","upload","site-one",1,"{""cv"":""1:/user_upload/cv.txt""}"

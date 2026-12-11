@@ -82,6 +82,7 @@
     "helmich/typo3-typoscript-lint": "^3.2",
     "mpdf/mpdf": "^8.2",
     "nikic/php-parser": "^5.3",
+    "phpunit/phpunit": "^11.5",
     "saschaegerer/phpstan-typo3": "^3.0",
     "typo3/cms-fluid-styled-content": "^14.0",
     "typo3/cms-install": "^14.0",

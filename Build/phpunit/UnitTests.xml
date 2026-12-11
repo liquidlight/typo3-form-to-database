@@ -1,47 +1,45 @@
 <?xml version="1.0"?>
 <!--
-    Boilerplate for a unit test suite setup.
+    Unit test suite setup
 
-    This file is loosely maintained within TYPO3 testing-framework, extensions
-    are encouraged to not use it directly, but to copy it to an own place,
-    for instance Build/UnitTests.xml.
-    Note UnitTestsBootstrap.php should be copied along the way.
-
-    Functional tests should extend \TYPO3\TestingFramework\Core\Tests\FunctionalTestCase,
+    Unit tests should extend \TYPO3\TestingFramework\Core\Tests\UnitTestCase,
     take a look at this class for further documentation on how to run the suite.
 
-    TYPO3 CMS functional test suite also needs phpunit bootstrap code, the
-    file is located next to this .xml as FunctionalTestsBootstrap.php
+    TYPO3 CMS unit test suite also needs phpunit bootstrap code, the
+    file is located next to this .xml as UnitTestsBootstrap.php
 
-    phpunit v9 compatible version, use -10.xml file for phpunit 10.
+    The recommended way to execute the suite is "runTests.sh -s unit"
+    execute "Build/Scripts/runTests.sh -h" for more details.
+
+    Test classes that modify global state enable backup with #[BackupGlobals(true)].
 -->
 <phpunit
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.4/phpunit.xsd"
-        backupGlobals="true"
-        bootstrap="UnitTestsBootstrap.php"
-        cacheResult="false"
-        colors="true"
-        processIsolation="false"
-        stopOnError="false"
-        stopOnFailure="false"
-        stopOnIncomplete="false"
-        stopOnSkipped="false"
-        beStrictAboutTestsThatDoNotTestAnything="false"
-        failOnWarning="true"
-        failOnRisky="true"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+    backupGlobals="false"
+    bootstrap="UnitTestsBootstrap.php"
+    cacheDirectory=".phpunit.cache"
+    cacheResult="false"
+    colors="true"
+    displayDetailsOnPhpunitDeprecations="true"
+    displayDetailsOnTestsThatTriggerDeprecations="true"
+    displayDetailsOnTestsThatTriggerErrors="true"
+    displayDetailsOnTestsThatTriggerNotices="true"
+    displayDetailsOnTestsThatTriggerWarnings="true"
+    failOnDeprecation="true"
+    failOnNotice="true"
+    failOnPhpunitDeprecation="true"
+    failOnRisky="true"
+    failOnWarning="true"
 >
     <testsuites>
         <testsuite name="Unit tests">
-            <!--
-                      This path either needs an adaption in extensions, or an extension's
-                      test location path needs to be given to phpunit.
-                  -->
-            <directory suffix="Test.php">../../Tests/Unit/</directory>
+            <directory>../../Tests/Unit/</directory>
         </testsuite>
     </testsuites>
     <php>
         <ini name="display_errors" value="1"/>
+        <ini name="error_reporting" value="E_ALL"/>
         <env name="TYPO3_CONTEXT" value="Testing"/>
     </php>
 </phpunit>

@@ -170,7 +170,7 @@ class FormValueUtility implements SingletonInterface
                     );
                 }
                 $publicUrl = PathUtility::getAbsoluteWebPath($internalPublicUrl);
-                $fileLink = GeneralUtility::locationHeaderUrl($publicUrl);
+                $fileLink = GeneralUtility::locationHeaderUrl($publicUrl, $GLOBALS['TYPO3_REQUEST'] ?? null);
             } else {
                 $fileLink = $fileObject->getPublicUrl();
                 if ($fileLink === null) {

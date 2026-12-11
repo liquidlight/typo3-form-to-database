@@ -17,8 +17,6 @@ print=0
 scanPath="Classes/"
 
 ignoreFiles=()
-ignoreFiles+="Service/Client/Client.php"
-
 
 # ------------------------
 # --- print usage info ---
