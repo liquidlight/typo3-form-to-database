@@ -1,3 +1,7 @@
+# 4.4.3
+
+- [FIX] Load single form results with the same web mount restrictions as the list of results (#44)
+
 # 4.4.2
 
 - [FIX] Resolve incorrect 4.4.1 tag
