@@ -1,3 +1,10 @@
+# 6.1.1
+
+- [FIX] Load single form results with the same web mount restrictions as the list of results (#42)
+- [TASK] Replace API deprecated in TYPO3 v14 (#46)
+- [TASK] Align the test suite with TYPO3 core 14.3 and fail tests on deprecations (#46)
+- [TASK] Limit PHPUnit to version 11.5 (#46)
+
 # 6.1.0
 
 - [FEATURE] Allow PHP 8.5 (#35)
