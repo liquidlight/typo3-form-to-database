@@ -1,3 +1,7 @@
+# 5.3.4
+
+- [FIX] Load single form results and "Delete all" with the same web mount restrictions as the list of results (#43)
+
 # 5.3.3
 
 - [FIX] Fix PHPStan errors caused by TYPO3 13.4.40's new query result types
