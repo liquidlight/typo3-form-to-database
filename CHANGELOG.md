@@ -1,3 +1,8 @@
+# 3.3.2
+
+- [FIX] Prevent users without web-mounts seeing all forms (#23)
+- [FIX] Load single form results with the same web mount restrictions as the list of results (#45)
+
 # 3.3.1
 
 - [FIX] Update namespaces missed in 3.3.0
