@@ -1,0 +1,7 @@
+sys_file,,,,,
+,uid,pid,storage,identifier,extension,name
+,2,0,1,"/form_definitions/captchaform.form.yaml","yaml","captchaform.form.yaml"
+
+tx_formtodatabase_domain_model_formresult
+,uid,pid,form_persistence_identifier,form_identifier,site_identifier,crdate,form_plugin_uid,result
+,10,1,"1:/form_definitions/captchaform.form.yaml","captchaform","test-base",1699375063,1,"{""name"":""John Doe"",""captcha"":""0cAFcWeA7uTmH_gLF65htCVEQo-CGSvtbDqd35B9OhSRMFzjzw"",""city"":""New York""}"
