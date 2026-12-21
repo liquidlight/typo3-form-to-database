@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace LiquidLight\FormToDatabase\Utility;
 
+use LiquidLight\FormToDatabase\Domain\Finishers\FormToDatabaseFinisher;
 use LiquidLight\FormToDatabase\Exception\ExtensionConfigurationKeyNotFoundException;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\SingletonInterface;
@@ -30,13 +31,17 @@ class ExtConfUtility implements SingletonInterface
     /**
      * @var array{
      *     hideLocationInList: bool,
+     *     displayActiveFieldsOnly: bool,
+     *     additionalExcludeFields: string,
      *     csvDelimiter: string,
-     *     csvOnlyFilenameOfUploadFields: bool
+     *     csvOnlyFilenameOfUploadFields: bool,
+     *     csvHtmlSpecialChars: bool
      * }
      */
     protected const DEFAULT_EXT_CONF = [
         'hideLocationInList' => false,
         'displayActiveFieldsOnly' => false,
+        'additionalExcludeFields' => '',
         'csvDelimiter' => ',',
         'csvOnlyFilenameOfUploadFields' => false,
         'csvHtmlSpecialChars' => true,
@@ -78,6 +83,24 @@ class ExtConfUtility implements SingletonInterface
             );
         }
         return $this->extConf[$key];
+    }
+
+    /**
+     * Returns the form element types which are neither saved nor shown:
+     * the built-in FormToDatabaseFinisher::EXCLUDE_FIELDS plus the types
+     * configured in "additionalExcludeFields"
+     *
+     * @return list<string>
+     */
+    public function getExcludeFields(): array
+    {
+        $additionalExcludeFields = GeneralUtility::trimExplode(
+            ',',
+            (string)($this->extConf['additionalExcludeFields'] ?? ''),
+            true
+        );
+
+        return array_values(array_unique(array_merge(FormToDatabaseFinisher::EXCLUDE_FIELDS, $additionalExcludeFields)));
     }
 
     /**

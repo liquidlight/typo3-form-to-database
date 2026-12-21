@@ -8,6 +8,9 @@ hideLocationInList = 0
 # cat=General; type=boolean; label=Show only active renderables
 displayActiveFieldsOnly = 0
 
+# cat=General; type=string; label=Additional field types to exclude: Comma-separated list of form element types (e.g. "Recaptcha"), added to the built-in list (Honeypot, StaticText, ContentElement, GridRow, SummaryPage). Fields of these types are not saved, and not shown in the backend module, the CSV export or the PDF export
+additionalExcludeFields =
+
 # cat=CSV-Settings; type=string; label=CSV-Delimiter
 csvDelimiter = ,
 
