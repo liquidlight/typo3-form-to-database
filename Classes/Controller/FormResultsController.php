@@ -12,7 +12,6 @@ declare(strict_types=1);
 namespace LiquidLight\FormToDatabase\Controller;
 
 use Doctrine\DBAL\Exception;
-use LiquidLight\FormToDatabase\Domain\Finishers\FormToDatabaseFinisher;
 use LiquidLight\FormToDatabase\Domain\Model\FormResult;
 use LiquidLight\FormToDatabase\Domain\Repository\FormResultRepository;
 use LiquidLight\FormToDatabase\Event\FormResultDeleteFormResultActionEvent;
@@ -379,7 +378,7 @@ class FormResultsController extends FormManagerController
             return $this->htmlResponse('');
         }
 
-        $excludeFields = array_diff(FormToDatabaseFinisher::EXCLUDE_FIELDS, ['GridRow', 'SummaryPage', 'Page']);
+        $excludeFields = array_diff($this->extConfUtility->getExcludeFields(), ['GridRow', 'SummaryPage', 'Page']);
         $variables = $this->getSingleResultProperties($uid, $excludeFields);
         $this->moduleTemplate->assignMultiple($variables);
 
@@ -988,7 +987,7 @@ class FormResultsController extends FormManagerController
     /**
      * Gets a form definition by a persistence form identifier
      *
-     * @param string[] $excludeFields
+     * @param string[]|null $excludeFields Defaults to ExtConfUtility::getExcludeFields()
      *
      * @throws PrototypeNotFoundException
      * @throws RenderingException
@@ -999,8 +998,9 @@ class FormResultsController extends FormManagerController
     protected function getFormDefinitionObject(
         string $formPersistenceIdentifier,
         bool $useFieldStateDataAsRenderables = false,
-        array $excludeFields = FormToDatabaseFinisher::EXCLUDE_FIELDS
+        ?array $excludeFields = null
     ): FormDefinition {
+        $excludeFields ??= $this->extConfUtility->getExcludeFields();
         $configuration = $this->getFormDefinition($formPersistenceIdentifier, $useFieldStateDataAsRenderables);
 
         if (count($excludeFields) > 0 && isset($configuration['renderables']) && !empty($configuration['renderables'])) {
@@ -1042,10 +1042,11 @@ class FormResultsController extends FormManagerController
      * Removes excluded renderables from configuration
      *
      * @param array<array-key, mixed> $renderables
-     * @param string[] $excludeFields
+     * @param string[]|null $excludeFields Defaults to ExtConfUtility::getExcludeFields()
      */
-    protected function filterExcludedFormFieldsInConfiguration(array &$renderables, array $excludeFields = FormToDatabaseFinisher::EXCLUDE_FIELDS): void
+    protected function filterExcludedFormFieldsInConfiguration(array &$renderables, ?array $excludeFields = null): void
     {
+        $excludeFields ??= $this->extConfUtility->getExcludeFields();
         $filtered = [];
 
         foreach ($renderables as $renderable) {

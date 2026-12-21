@@ -103,6 +103,7 @@ There are several options available for customisation. To change these, go to **
 - **General**
   - `hideLocationInList` - Should the location of the form be hidden on the Form results overview module? (Default: No)
   - `displayActiveFieldsOnly` - If true will only output active renderables in backendModule and CSV (will not display deleted renderables stored in the formDefinition) (Default: false)
+  - `additionalExcludeFields` - Comma-separated list of additional form element types to exclude, e.g. `Recaptcha` or the element type of a similar captcha extension. Fields of these types are not saved with new results, and are left out of the backend module, the CSV export and the PDF export (also for results saved before). They are added to the built-in list `Honeypot`, `StaticText`, `ContentElement`, `GridRow`, `SummaryPage` (Default: empty)
 - **CSV Settings**
   - `csvDelimiter` - What character should separate fields in the CSV export (Default: `,`)
   - `csvOnlyFilenameOfUploadFields` - Should the CSV list the whole path or just the file name?

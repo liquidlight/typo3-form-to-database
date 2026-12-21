@@ -13,6 +13,7 @@ namespace LiquidLight\FormToDatabase\Domain\Finishers;
 
 use LiquidLight\FormToDatabase\Domain\Model\FormResult;
 use LiquidLight\FormToDatabase\Domain\Repository\FormResultRepository;
+use LiquidLight\FormToDatabase\Utility\ExtConfUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
@@ -28,7 +29,9 @@ use TYPO3\CMS\Form\Domain\Model\FormElements\FormElementInterface;
 class FormToDatabaseFinisher extends AbstractFinisher
 {
     /**
-     * Dont save this fields in database (also used in FromResultsController)
+     * Dont save this fields in database (also used in FromResultsController).
+     * Further field types can be added with the extension setting
+     * "additionalExcludeFields", see ExtConfUtility::getExcludeFields()
      */
     public const EXCLUDE_FIELDS = ['Honeypot', 'StaticText', 'ContentElement', 'GridRow', 'SummaryPage'];
 
@@ -54,6 +57,13 @@ class FormToDatabaseFinisher extends AbstractFinisher
     protected ConfigurationManagerInterface $configurationManager;
 
     /**
+     * The ExtConfUtility
+     *
+     * @var ExtConfUtility
+     */
+    protected ExtConfUtility $extConfUtility;
+
+    /**
      * Injects the FormResultRepository
      *
      * @param FormResultRepository $formResultRepository
@@ -71,6 +81,16 @@ class FormToDatabaseFinisher extends AbstractFinisher
     public function injectConfigurationManager(ConfigurationManagerInterface $configurationManager): void
     {
         $this->configurationManager = $configurationManager;
+    }
+
+    /**
+     * Injects the ExtConfUtility
+     *
+     * @param ExtConfUtility $extConfUtility
+     */
+    public function injectExtConfUtility(ExtConfUtility $extConfUtility): void
+    {
+        $this->extConfUtility = $extConfUtility;
     }
 
     /**
@@ -110,7 +130,7 @@ class FormToDatabaseFinisher extends AbstractFinisher
                     $fieldElement instanceof FormElementInterface &&
                     in_array(
                         $fieldElement->getType(),
-                        self::EXCLUDE_FIELDS,
+                        $this->extConfUtility->getExcludeFields(),
                         true
                     ) === false
                 ) {
